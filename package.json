@@ -1,0 +1,33 @@
+{
+  "name": "linkedin-banner-studio",
+  "version": "1.0.0",
+  "description": "Local zero-dependency web app for LinkedIn-calibrated circular profile frames and seamless 1584x396 top cover banners",
+  "type": "module",
+  "author": "Diogo Sousa",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/0xDSousa/linkedin-banner-studio.git"
+  },
+  "homepage": "https://github.com/0xDSousa/linkedin-banner-studio#readme",
+  "bugs": {
+    "url": "https://github.com/0xDSousa/linkedin-banner-studio/issues"
+  },
+  "keywords": [
+    "linkedin",
+    "profile-frame",
+    "opentowork",
+    "hiring",
+    "banner-generator",
+    "cover-banner",
+    "canvas",
+    "local-webapp"
+  ],
+  "scripts": {
+    "start": "node server.mjs",
+    "dev": "node server.mjs"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

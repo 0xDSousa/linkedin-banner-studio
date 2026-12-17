@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LinkedIn Banner Studio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Arimo:wght@700&family=DM+Sans:wght@700&family=Montserrat:wght@500..800&family=Plus+Jakarta+Sans:wght@700&family=Red+Hat+Display:wght@700&family=Source+Sans+3:wght@400;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">in</div>
+          <div class="brand-text">
+            <h1>LinkedIn Banner Studio</h1>
+            <p>Official-spec circular profile frame &amp; seamless matching top cover banner</p>
+          </div>
+        </div>
+        <div class="topbar-badges">
+          <span class="badge badge-neutral">100% Local &amp; Private</span>
+          <span class="badge badge-blue">Avatar + 1584×396 Cover</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <!-- LEFT COLUMN: Interactive Editor & LinkedIn Live Preview -->
+      <section class="preview-column" aria-label="Live preview">
+        <div class="card stage-card">
+          <div class="stage-header">
+            <div class="stage-title-group">
+              <h2>Interactive Photo Editor</h2>
+              <span class="hint-inline" id="stageHint">
+                Drag photo to reposition · Scroll to zoom
+              </span>
+            </div>
+            <div class="segmented" role="group" aria-label="Preview mode">
+              <button
+                type="button"
+                class="segmented-btn active"
+                data-view-mode="circle"
+                aria-pressed="true"
+              >
+                Circle
+              </button>
+              <button
+                type="button"
+                class="segmented-btn"
+                data-view-mode="square"
+                aria-pressed="false"
+              >
+                Square Upload
+              </button>
+            </div>
+          </div>
+
+          <div class="eyedropper-banner hidden" id="eyedropperBanner">
+            <span class="eyedropper-pulse" aria-hidden="true"></span>
+            <span>
+              <strong>Eyedropper active:</strong> Click anywhere on your photo background to match
+              the top banner color
+            </span>
+            <button type="button" id="cancelEyedropperBtn" class="btn btn-ghost btn-sm">
+              Cancel
+            </button>
+          </div>
+
+          <div class="stage-body" id="stageDropTarget">
+            <div class="canvas-shell is-circle" id="canvasShell">
+              <canvas
+                id="editorCanvas"
+                width="800"
+                height="800"
+                aria-label="LinkedIn profile banner preview"
+              ></canvas>
+            </div>
+            <div class="eyedropper-loupe hidden" id="eyedropperLoupe" aria-hidden="true">
+              <span class="loupe-swatch" id="loupeSwatch"></span>
+              <span class="loupe-hex" id="loupeHex">#D5E1EC</span>
+            </div>
+            <div class="drop-overlay" id="dropOverlay" aria-hidden="true">
+              <div class="drop-overlay-box">Drop photo here</div>
+            </div>
+          </div>
+
+          <div class="stage-controls">
+            <div class="zoom-control">
+              <label for="zoomSlider">Zoom</label>
+              <input type="range" id="zoomSlider" min="1" max="3" step="0.01" value="1" />
+              <span id="zoomValue" class="mono-value">100%</span>
+            </div>
+            <button type="button" id="resetCropBtn" class="btn btn-ghost btn-sm">
+              Reset Crop
+            </button>
+          </div>
+        </div>
+
+        <!-- Real-world LinkedIn Profile Header (4:1 Top Banner + Avatar) & Feed Preview -->
+        <div class="card linkedin-mock-card">
+          <div class="mock-header">
+            <h3>How it looks on LinkedIn</h3>
+            <span class="mock-subtitle">Seamless 4:1 top banner + circular profile photo</span>
+          </div>
+
+          <div class="mock-profile">
+            <div class="mock-cover-wrap">
+              <canvas
+                id="topBannerPreviewCanvas"
+                width="792"
+                height="198"
+                aria-label="LinkedIn top cover banner preview"
+              ></canvas>
+              <span class="mock-cover-pill" id="topBannerPreviewTag">1584 × 396 · #D5E1EC</span>
+            </div>
+            <div class="mock-profile-body">
+              <div class="mock-avatar-lg-wrap">
+                <canvas id="profilePreviewCanvas" width="304" height="304"></canvas>
+              </div>
+              <div class="mock-profile-meta">
+                <div class="mock-name">Your Profile</div>
+                <div class="mock-headline">
+                  Headline · Seamless background flow between headshot &amp; top banner
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="mock-feed">
+            <div class="mock-feed-row">
+              <div class="mock-avatar-sm-wrap">
+                <canvas id="feedPreviewCanvas" width="128" height="128"></canvas>
+              </div>
+              <div class="mock-feed-text">
+                <div class="mock-feed-name">
+                  Your Name <span class="mock-degree">· 1st</span>
+                </div>
+                <div class="mock-feed-sub">Feed &amp; Comment Avatar (48px legibility check)</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- RIGHT COLUMN: Controls -->
+      <aside class="controls-column" aria-label="Banner customization controls">
+        <!-- Step 1: Photo -->
+        <div class="card control-card">
+          <div class="control-card-header">
+            <span class="step-num">1</span>
+            <h2>Profile Photo</h2>
+          </div>
+
+          <label class="upload-zone" id="uploadZone" for="photoInput">
+            <input
+              type="file"
+              id="photoInput"
+              accept="image/png,image/jpeg,image/webp,image/gif"
+              hidden
+            />
+            <div class="upload-icon" aria-hidden="true">
+              <svg
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="17 8 12 3 7 8" />
+                <line x1="12" y1="3" x2="12" y2="15" />
+              </svg>
+            </div>
+            <div class="upload-copy">
+              <strong id="uploadTitle">Click to upload or drag &amp; drop</strong>
+              <span id="uploadMeta">PNG, JPG, or WebP · You can also paste (Ctrl+V)</span>
+            </div>
+          </label>
+
+          <div class="photo-actions hidden" id="photoActions">
+            <span class="photo-dims" id="photoDims"></span>
+            <button type="button" id="clearPhotoBtn" class="btn btn-ghost btn-sm">
+              Use Sample Silhouette
+            </button>
+          </div>
+        </div>
+
+        <!-- Step 2: Circular Frame Text & Font -->
+        <div class="card control-card">
+          <div class="control-card-header">
+            <span class="step-num">2</span>
+            <h2>Circular Frame Text</h2>
+          </div>
+
+          <div class="field">
+            <div class="field-label-row">
+              <label for="bannerTextInput">Frame Text</label>
+              <span class="char-count" id="charCount">11 chars</span>
+            </div>
+            <input
+              type="text"
+              id="bannerTextInput"
+              class="text-input"
+              value="#OPENTOWORK"
+              maxlength="32"
+              placeholder="#OPENTOWORK"
+              autocomplete="off"
+              spellcheck="false"
+            />
+          </div>
+
+          <div class="inline-row">
+            <label class="checkbox-label">
+              <input type="checkbox" id="uppercaseToggle" checked />
+              <span>Force official uppercase</span>
+            </label>
+          </div>
+
+          <div class="fidelity-banner is-exact" id="fontFidelityBanner">
+            <span class="fidelity-dot" aria-hidden="true"></span>
+            <div class="fidelity-text">
+              <strong id="fidelityTitle">Exact Official LinkedIn Font Size (100%)</strong>
+              <span id="fidelityDetail">
+                Matches official #OPENTOWORK / #HIRING typography &amp; arc
+              </span>
+            </div>
+          </div>
+
+          <!-- Font Preset Dropdown + Optional Custom Local Font -->
+          <div class="font-control-block">
+            <div class="field-label-row">
+              <label for="fontPresetSelect">Banner Font</label>
+              <label class="font-upload-link" for="customFontInput">
+                + Load local font (.ttf/.otf/.woff2)
+                <input
+                  type="file"
+                  id="customFontInput"
+                  accept=".ttf,.otf,.woff,.woff2"
+                  hidden
+                />
+              </label>
+            </div>
+            <select id="fontPresetSelect" class="select-input"></select>
+          </div>
+        </div>
+
+        <!-- Step 3: Circular Frame Color -->
+        <div class="card control-card">
+          <div class="control-card-header">
+            <span class="step-num">3</span>
+            <h2>Circular Frame Color</h2>
+          </div>
+
+          <div class="field">
+            <label for="hexInput">Hex Color Code</label>
+            <div class="color-input-row">
+              <label class="color-swatch-picker" title="Pick a color">
+                <input type="color" id="colorPicker" value="#457032" aria-label="Color picker" />
+                <span class="color-swatch-visual" id="colorSwatchVisual"></span>
+              </label>
+              <input
+                type="text"
+                id="hexInput"
+                class="text-input mono-input"
+                value="#457032"
+                maxlength="7"
+                placeholder="#457032"
+                autocomplete="off"
+                spellcheck="false"
+              />
+            </div>
+            <div class="field-error hidden" id="hexError">
+              Enter a valid 3- or 6-digit hex code (e.g. #457032 or #0A66C2)
+            </div>
+          </div>
+
+          <div class="contrast-warning hidden" id="contrastWarning">
+            <span>Low contrast with white text on this light color.</span>
+            <label class="checkbox-label compact">
+              <input type="checkbox" id="darkTextToggle" />
+              <span>Use dark text (#1D2226)</span>
+            </label>
+          </div>
+
+          <div class="presets-section">
+            <span class="presets-label">Official &amp; Quick Presets</span>
+            <div class="presets-grid" id="presetsGrid"></div>
+          </div>
+        </div>
+
+        <!-- Step 4: Export Circular Profile Photo -->
+        <div class="card control-card export-card">
+          <div class="control-card-header">
+            <span class="step-num">4</span>
+            <h2>Export Profile Photo</h2>
+          </div>
+
+          <div class="export-grid">
+            <div class="field">
+              <label for="exportSizeSelect">Resolution</label>
+              <select id="exportSizeSelect" class="select-input">
+                <option value="800" selected>800 × 800 px (Best)</option>
+                <option value="400">400 × 400 px (Min)</option>
+                <option value="1080">1080 × 1080 px (HD)</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="exportFormatSelect">File Format</label>
+              <select id="exportFormatSelect" class="select-input">
+                <option value="image/png" selected>PNG (Lossless)</option>
+                <option value="image/jpeg">JPG (95% Quality)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="exportShapeSelect">Output Framing</label>
+            <select id="exportShapeSelect" class="select-input">
+              <option value="square" selected>
+                LinkedIn Upload (1:1 Full Square — No corner gaps)
+              </option>
+              <option value="circle">Transparent Circle (PNG only — For resumes/sites)</option>
+            </select>
+          </div>
+
+          <div class="export-actions">
+            <button type="button" id="downloadBtn" class="btn btn-primary">
+              <svg
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="7 10 12 15 17 10" />
+                <line x1="12" y1="15" x2="12" y2="3" />
+              </svg>
+              <span>Download Profile Photo</span>
+            </button>
+            <button type="button" id="copyBtn" class="btn btn-secondary">Copy</button>
+          </div>
+        </div>
+
+        <!-- Step 5: Seamless LinkedIn Top Cover Banner (1584 x 396) -->
+        <div class="card control-card top-banner-card">
+          <div class="control-card-header">
+            <span class="step-num">5</span>
+            <h2>Top Cover Banner (1584 × 396)</h2>
+          </div>
+
+          <p class="section-desc">
+            Sample your photo's background color or pick any hex code to generate a seamless
+            LinkedIn cover banner that flows naturally with your headshot.
+          </p>
+
+          <div class="picker-toolbar">
+            <button type="button" id="eyedropperBtn" class="btn btn-eyedropper">
+              <svg
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="m2 22 1-1h3l9-9" />
+                <path d="M3 21v-3l9-9" />
+                <path
+                  d="m15 6 3.4-3.4a2.1 2.1 0 1 1 3 3L18 9l.4.4a2.1 2.1 0 1 1-3 3l-3.8-3.8a2.1 2.1 0 1 1 3-3l.4.4Z"
+                />
+              </svg>
+              <span id="eyedropperBtnLabel">Pick from Photo</span>
+            </button>
+
+            <button type="button" id="autoMatchBgBtn" class="btn btn-ghost btn-sm">
+              Auto-Match Photo BG
+            </button>
+          </div>
+
+          <div class="field">
+            <label for="topBannerHexInput">Top Banner Background Color</label>
+            <div class="color-input-row">
+              <label class="color-swatch-picker" title="Pick top banner color">
+                <input
+                  type="color"
+                  id="topBannerColorPicker"
+                  value="#D5E1EC"
+                  aria-label="Top banner color picker"
+                />
+                <span class="color-swatch-visual" id="topBannerSwatchVisual"></span>
+              </label>
+              <input
+                type="text"
+                id="topBannerHexInput"
+                class="text-input mono-input"
+                value="#D5E1EC"
+                maxlength="7"
+                placeholder="#D5E1EC"
+                autocomplete="off"
+                spellcheck="false"
+              />
+            </div>
+            <div class="field-error hidden" id="topBannerHexError">
+              Enter a valid 3- or 6-digit hex code (e.g. #D5E1EC)
+            </div>
+          </div>
+
+          <div class="export-grid">
+            <div class="field">
+              <label for="topBannerStyleSelect">Flow Style</label>
+              <select id="topBannerStyleSelect" class="select-input">
+                <option value="solid" selected>Solid Seamless</option>
+                <option value="studio">Soft Studio Depth</option>
+                <option value="accent">Frame Color Accent</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="topBannerFormatSelect">File Format</label>
+              <select id="topBannerFormatSelect" class="select-input">
+                <option value="image/png" selected>PNG (Lossless)</option>
+                <option value="image/jpeg">JPG (95% Quality)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="export-actions">
+            <button type="button" id="downloadTopBannerBtn" class="btn btn-primary">
+              <svg
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="7 10 12 15 17 10" />
+                <line x1="12" y1="15" x2="12" y2="3" />
+              </svg>
+              <span>Download Top Banner (1584×396)</span>
+            </button>
+            <button type="button" id="copyTopBannerBtn" class="btn btn-secondary">Copy</button>
+          </div>
+        </div>
+      </aside>
+    </main>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script type="module" src="/js/app.js"></script>
+  </body>
+</html>

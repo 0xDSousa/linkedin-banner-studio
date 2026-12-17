@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 240" width="860" height="240" role="img" aria-label="LinkedIn Banner Studio — Official-spec circular profile frames and seamless 1584x396 top cover banners">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#081022" />
+      <stop offset="55%" stop-color="#0F172A" />
+      <stop offset="100%" stop-color="#141B2D" />
+    </linearGradient>
+    <radialGradient id="glowA" cx="16%" cy="55%" r="36%">
+      <stop offset="0%" stop-color="#457032" stop-opacity="0.38" />
+      <stop offset="100%" stop-color="#457032" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="glowB" cx="84%" cy="30%" r="40%">
+      <stop offset="0%" stop-color="#8344CC" stop-opacity="0.26" />
+      <stop offset="100%" stop-color="#8344CC" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="titleAccent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#4ADE80" />
+      <stop offset="55%" stop-color="#38BDF8" />
+      <stop offset="100%" stop-color="#A78BFA" />
+    </linearGradient>
+    <linearGradient id="arcFade" x1="20%" y1="86%" x2="64%" y2="30%">
+      <stop offset="0%" stop-color="#457032" stop-opacity="1" />
+      <stop offset="48%" stop-color="#538A3B" stop-opacity="0.98" />
+      <stop offset="76%" stop-color="#538A3B" stop-opacity="0.35" />
+      <stop offset="96%" stop-color="#538A3B" stop-opacity="0" />
+    </linearGradient>
+    <clipPath id="avatarClip">
+      <circle cx="0" cy="0" r="60" />
+    </clipPath>
+    <path id="emblemTextArc" d="M -49,5 A 49.5,49.5 0 0 0 27,41.5" fill="none" />
+  </defs>
+
+  <rect x="1" y="1" width="858" height="238" rx="22" fill="url(#bg)" stroke="#1E293B" stroke-width="2" />
+  <rect x="1" y="1" width="858" height="238" rx="22" fill="url(#glowA)" />
+  <rect x="1" y="1" width="858" height="238" rx="22" fill="url(#glowB)" />
+
+  <!-- Subtle top-right swatch dots -->
+  <g transform="translate(734, 42)" opacity="0.82">
+    <circle cx="0" cy="0" r="7" fill="#457032" stroke="#E2E8F0" stroke-width="1.2" stroke-opacity="0.35" />
+    <circle cx="22" cy="0" r="7" fill="#8344CC" stroke="#E2E8F0" stroke-width="1.2" stroke-opacity="0.35" />
+    <circle cx="44" cy="0" r="7" fill="#0A66C2" stroke="#E2E8F0" stroke-width="1.2" stroke-opacity="0.35" />
+    <circle cx="66" cy="0" r="7" fill="#D5E1EC" stroke="#E2E8F0" stroke-width="1.2" stroke-opacity="0.35" />
+  </g>
+
+  <!-- Emblem: Circular LinkedIn avatar with calibrated bottom-left fading frame -->
+  <g transform="translate(116, 120)">
+    <circle cx="0" cy="0" r="64" fill="#1E293B" opacity="0.65" />
+    <g clip-path="url(#avatarClip)">
+      <rect x="-60" y="-60" width="120" height="120" fill="#1E293B" />
+      <circle cx="0" cy="-14" r="19" fill="#94A3B8" />
+      <ellipse cx="0" cy="48" rx="38" ry="30" fill="#64748B" />
+      <!-- Bottom-left circular LinkedIn frame arc -->
+      <path d="M -30,-52 A 60,60 0 1 0 58,-14 L 39,-9 A 40.4,40.4 0 1 1 -20,-35 Z" fill="url(#arcFade)" />
+      <text font-family="Montserrat, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#FFFFFF" letter-spacing="0.5" dominant-baseline="central">
+        <textPath href="#emblemTextArc" startOffset="50%" text-anchor="middle">#CUSTOMFRAME</textPath>
+      </text>
+    </g>
+    <circle cx="0" cy="0" r="60" fill="none" stroke="#334155" stroke-width="2" />
+  </g>
+
+  <!-- Title, subtitle & pipeline pill -->
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+    <text x="218" y="94" font-size="42" font-weight="800" letter-spacing="-1" fill="#F8FAFC">
+      LinkedIn <tspan fill="url(#titleAccent)">Banner Studio</tspan>
+    </text>
+    <text x="220" y="128" font-size="15.5" font-weight="400" fill="#94A3B8">
+      Official-spec circular profile frames &amp; seamless 1584×396 cover banners
+    </text>
+
+    <g transform="translate(218, 152)">
+      <rect x="0" y="0" width="582" height="42" rx="21" fill="#0F172A" stroke="#1E293B" stroke-width="1.5" />
+      <circle cx="24" cy="21" r="5" fill="#4ADE80" />
+      <text x="42" y="26" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13.2" font-weight="500" fill="#E2E8F0">
+        Avatar (800×800) + Cover (1584×396) <tspan fill="#64748B">· zero uploads</tspan>
+      </text>
+      <rect x="458" y="10" width="110" height="22" rx="11" fill="#38BDF8" opacity="0.16" />
+      <text x="513" y="25" font-size="11" font-weight="700" text-anchor="middle" letter-spacing="0.7" fill="#7DD3FC">HTML5 CANVAS</text>
+    </g>
+  </g>
+</svg>
