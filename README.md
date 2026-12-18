@@ -3,6 +3,7 @@
 </p>
 
 <p align="center">
+  <a href="https://0xdsousa.github.io/linkedin-banner-studio/"><img src="https://img.shields.io/badge/demo-Try%20It%20Live-0A66C2?style=flat-square&logo=githubpages&logoColor=white" alt="Try It Live on GitHub Pages" /></a>
   <img src="https://img.shields.io/badge/node-18%2B-339933?style=flat-square&logo=nodedotjs&logoColor=white" alt="Node.js 18+" />
   <img src="https://img.shields.io/badge/dependencies-0-0A66C2?style=flat-square" alt="Zero Dependencies" />
   <img src="https://img.shields.io/badge/rendering-HTML5%20Canvas-E34F26?style=flat-square&logo=html5&logoColor=white" alt="HTML5 Canvas" />
@@ -41,6 +42,12 @@ flowchart LR
 ```
 
 ## Quick Start
+
+### Option A: Use it live in your browser (no install)
+
+Open **[https://0xdsousa.github.io/linkedin-banner-studio/](https://0xdsousa.github.io/linkedin-banner-studio/)** — runs 100% client-side in your browser; your photos and fonts never leave your device.
+
+### Option B: Run locally
 
 Requires **Node.js 18+** — zero `npm install` needed.
 
