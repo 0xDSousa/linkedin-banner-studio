@@ -1,6 +1,6 @@
 {
   "name": "linkedin-banner-studio",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Local zero-dependency web app for LinkedIn-calibrated circular profile frames and seamless 1584x396 top cover banners",
   "type": "module",
   "author": "Diogo Sousa",
