@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/banner.svg" alt="LinkedIn Banner Studio — Official-spec circular profile frames and seamless 1584x396 top cover banners" width="100%" />
+  <img src="assets/banner.svg" alt="LinkedIn Banner Studio: Official-spec circular profile frames and color-matched 1584x396 top cover banners" width="100%" />
 </p>
 
 <p align="center">
@@ -21,10 +21,10 @@
 
 ---
 
-**LinkedIn Banner Studio** is a zero-dependency, 100% local web app that replicates LinkedIn's official circular profile photo frames (`#OPENTOWORK` / `#HIRING`) with **custom hex colors and custom curved text**, plus a matching **`1584 × 396` top cover banner generator** with a live photo background eyedropper so your headshot and cover image flow seamlessly together.
+**LinkedIn Banner Studio** is a zero-dependency, 100% local web app that replicates LinkedIn's official circular profile photo frames (`#OPENTOWORK` / `#HIRING`) with **custom hex colors and custom curved text**, plus a matching **`1584 × 396` top cover banner generator** with a live photo background eyedropper so your headshot and cover image share the same background color.
 
 > [!NOTE]
-> **100% private & local.** All image cropping, pixel sampling, canvas rendering, and PNG/JPG exports happen entirely inside your browser — your photos and custom font files are never uploaded anywhere.
+> **100% private & local.** All image cropping, pixel sampling, canvas rendering, and PNG/JPG exports happen entirely inside your browser; your photos and custom font files are never uploaded anywhere.
 >
 > This project is not affiliated with, endorsed by, or connected to LinkedIn.
 
@@ -45,11 +45,11 @@ flowchart LR
 
 ### Option A: Use it live in your browser (no install)
 
-Open **[https://0xdsousa.github.io/linkedin-banner-studio/](https://0xdsousa.github.io/linkedin-banner-studio/)** — runs 100% client-side in your browser; your photos and fonts never leave your device.
+Open **[https://0xdsousa.github.io/linkedin-banner-studio/](https://0xdsousa.github.io/linkedin-banner-studio/)**. Runs 100% client-side in your browser; your photos and fonts never leave your device.
 
 ### Option B: Run locally
 
-Requires **Node.js 18+** — zero `npm install` needed.
+Requires **Node.js 18+** (no `npm install` needed).
 
 ```bash
 git clone https://github.com/0xDSousa/linkedin-banner-studio.git
@@ -64,20 +64,20 @@ Open **http://127.0.0.1:3000** in your browser.
 ## Features
 
 ### Circular Profile Photo Frame
-- **Calibrated to Official LinkedIn Overlays**: Matches LinkedIn's official `800×800` `#OPENTOWORK` and `#HIRING` frames down to the inner radius, `120.5°` (7:00) anchor, dual diagonal linear alpha fades, and full-bleed square corners.
-- **Official Font Size Fidelity**: Keeps exact `100%` official LinkedIn cap height (`~52.5 px` at `800×800`) for standard labels, and smoothly auto-scales only when extra-long text would wrap past the readable bottom-left arc — with a live fidelity readout.
-- **Custom Hex Color + Presets**: Enter any 3- or 6-digit hex code or use the color picker, with one-click presets including official `#OPENTOWORK` (`#457032`) and `#HIRING` (`#8344CC`) plus automatic low-contrast guidance.
-- **Interactive Framing**: Load images via file picker, drag-and-drop, or clipboard paste (`Ctrl+V`), then drag to pan and scroll/slide to zoom. Toggle between **Circle** and **Square Upload** (with LinkedIn's circular crop guide).
-- **LinkedIn-Ready Exports**: Export at `800×800` (recommended), `400×400` (LinkedIn minimum), or `1080×1080` (HD) as a full-bleed 1:1 square PNG/JPG (prevents hairline corner gaps under LinkedIn's circular crop) or a transparent circular PNG, or copy straight to clipboard.
+- **Calibrated to official LinkedIn overlays**: Matches LinkedIn's official `800×800` `#OPENTOWORK` and `#HIRING` frames down to the inner radius, `120.5°` (7:00) anchor, dual diagonal linear alpha fades, and full-bleed square corners.
+- **Font sizing**: Keeps exact `100%` official LinkedIn cap height (`~52.5 px` at `800×800`) for standard labels, auto-scaling only when extra-long text would wrap past the readable bottom-left arc (with a live scale readout).
+- **Custom hex colors and presets**: Enter any 3- or 6-digit hex code or use the color picker, with one-click presets including official `#OPENTOWORK` (`#457032`) and `#HIRING` (`#8344CC`) plus automatic low-contrast guidance.
+- **Framing controls**: Load images via file picker, drag-and-drop, or clipboard paste (`Ctrl+V`), then drag to pan and scroll/slide to zoom. Toggle between **Circle** and **Square Upload** (with LinkedIn's circular crop guide).
+- **Export options**: Export at `800×800` (recommended), `400×400` (LinkedIn minimum), or `1080×1080` (HD) as a full-bleed 1:1 square PNG/JPG (prevents hairline corner gaps under LinkedIn's circular crop) or a transparent circular PNG, or copy straight to clipboard.
 
-### Seamless Top Cover Banner (`1584 × 396`)
-- **Pick from Photo (Live Eyedropper)**: Activate the eyedropper and hover over your headshot with a live floating color + hex loupe. Sampling reads from a clean unframed photo buffer (5×5 pixel average) so the circular frame never interferes.
-- **Auto-Match Photo BG**: Automatically samples the median backdrop color from the upper-left and upper-right edges of your photo on upload (or on demand).
-- **Custom Hex Color & Flow Styles**: Enter any color manually and choose between:
-  - **Solid Seamless** — exact flat match to the sampled/chosen color.
-  - **Soft Studio Depth** — keeps the exact matched color behind your avatar on the left while adding subtle studio depth across the right side.
-  - **Frame Color Accent** — blends your matched background with a soft ambient wash tinted with your circular frame's hex color.
-- **Live LinkedIn Profile Header Preview**: Preview the full `4:1` cover banner behind your overlapping circular avatar alongside a `48 px` feed/comment avatar legibility check.
+### Color-Matched Top Cover Banner (`1584 × 396`)
+- **Live eyedropper**: Activate the eyedropper and hover over your headshot with a live floating color + hex loupe. Sampling reads from a clean unframed photo buffer (5×5 pixel average) so the circular frame never interferes.
+- **Auto-match photo background**: Automatically samples the median backdrop color from the upper-left and upper-right edges of your photo on upload (or on demand).
+- **Background styles**: Enter any color manually and choose between:
+  - **Solid Seamless**: exact flat match to the sampled/chosen color.
+  - **Soft Studio Depth**: keeps the exact matched color behind your avatar on the left while adding a subtle gradient across the right side.
+  - **Frame Color Accent**: blends your matched background with a soft wash tinted with your circular frame's hex color.
+- **Profile header preview**: Preview the full `4:1` cover banner behind your overlapping circular avatar alongside a `48 px` feed/comment avatar legibility check.
 
 ## Official Calibration
 
@@ -99,8 +99,8 @@ Measured directly from LinkedIn's official `800 × 800` `#OPENTOWORK` and `#HIRI
 
 LinkedIn's official frames use its proprietary corporate typeface (*Community*), which is not publicly redistributable. The **Banner Font** dropdown includes calibrated open-source options plus local font loading:
 
-- **Montserrat** *(default — closest geometric twin to LinkedIn's official letterforms and stroke weight, rendered at variable weight `660`)*
-- **Helvetica / Arimo** *(classic Swiss neo-grotesque — uses system `Helvetica Neue` / `Helvetica` on macOS and Google Fonts `Arimo` on Linux/Windows)*
+- **Montserrat** *(default: closest geometric match to LinkedIn's official letterforms and stroke weight, rendered at variable weight `660`)*
+- **Helvetica / Arimo** *(classic Swiss neo-grotesque: uses system `Helvetica Neue` / `Helvetica` on macOS and Google Fonts `Arimo` on Linux/Windows)*
 - **Plus Jakarta Sans**, **Red Hat Display**, and **DM Sans** *(clean geometric alternatives)*
 - **+ Load local font (`.ttf` / `.otf` / `.woff2`)**: Load any font file installed locally on your machine straight into the browser via the `FontFace` API.
 
@@ -125,4 +125,4 @@ LinkedIn's official frames use its proprietary corporate typeface (*Community*),
 
 ## License
 
-This project is licensed under the **MIT License** — see [LICENSE](LICENSE) for details.
+Licensed under the [MIT License](LICENSE).
